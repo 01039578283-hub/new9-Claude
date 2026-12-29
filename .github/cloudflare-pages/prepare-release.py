@@ -285,6 +285,8 @@ def main():
     publish_grades(output)
     from neighborhood import publish as publish_neighborhood
     publish_neighborhood(output, host)
+    from visit_guide import publish as publish_visit_guide
+    publish_visit_guide(output, host)
     assets = [file for file in output.rglob("*") if file.is_file()]
     if len(assets) > 20_000 or any(file.stat().st_size > 25 * 1024 * 1024 for file in assets):
         raise ValueError("Final release exceeds Cloudflare Pages limits.")
