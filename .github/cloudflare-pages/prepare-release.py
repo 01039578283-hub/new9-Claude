@@ -289,6 +289,8 @@ def main():
     publish_visit_guide(output, host)
     from decision_guide import publish as publish_decisions
     publish_decisions(output)
+    from local_questions import publish as publish_reading
+    publish_reading(output)
     assets = [file for file in output.rglob("*") if file.is_file()]
     if len(assets) > 20_000 or any(file.stat().st_size > 25 * 1024 * 1024 for file in assets):
         raise ValueError("Final release exceeds Cloudflare Pages limits.")
